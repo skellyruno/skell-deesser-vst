@@ -9,17 +9,16 @@ jobs:
         run: cmake -S . -B build -A x64
       - name: Build Windows VST3 only
         run: cmake --build build --config Release --target SkellyDeEsser_VST3 --parallel 2
+      - name: Normalize and validate VST3 moduleinfo
+        run: |
+          python -m unittest discover -s tests -p test_moduleinfo.py -v
+          python tools/fix_vst3_moduleinfo.py build
       - name: Package
         shell: pwsh
         run: |
           $plugin = Get-ChildItem build -Directory -Recurse -Filter 'Skelly DeEsser.vst3' | Select-Object -First 1
           if (!$plugin) { throw 'VST3 bundle missing' }
           Compress-Archive -Path $plugin.FullName -DestinationPath SkellyDeEsser-Windows-VST3.zip
-      - uses: actions/upload-artifact@v6
-        with:
-          retention-days: 1
-          name: SkellyDeEsser-Windows-VST3
-          path: SkellyDeEsser-Windows-VST3.zip
       # CI-only validation; no runtime dependencies added to the VST3.
       - name: pluginval VST3 host validation (strictness 5)
         shell: pwsh
@@ -36,6 +35,12 @@ jobs:
           $pluginArg = '"' + $plugin.FullName + '"'
           $result = Start-Process -FilePath $validator.FullName -ArgumentList @('--strictness-level', '5', $pluginArg) -PassThru -Wait -NoNewWindow
           if ($result.ExitCode -ne 0) { throw "pluginval validation failed with $($result.ExitCode)" }
+
+      - uses: actions/upload-artifact@v6
+        with:
+          retention-days: 1
+          name: SkellyDeEsser-Windows-VST3
+          path: SkellyDeEsser-Windows-VST3.zip
 
   dsp-regression:
     runs-on: ubuntu-latest
