@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "skellyruno/skell-deesser-vst",
+  "quick4_commit": "e805e0724ac71ddf58d048eaf4817a8f5660dc99",
+  "inspected_commit": "e2ca2359db46b2cc39194bb9066ea239d2b4cfc6",
+  "inspected_cmake_blob": "12e24092dc6aa7064e0ae04e7b725ea0896a6751",
+  "mode": "legacy-router",
+  "profile": "skell-deesser-vst",
+  "target": "SkellyDeEsserUIRenderer",
+  "option": "SKELLY_DEESSER_BUILD_UI_RENDERER",
+  "juce_tag": "8.0.12",
+  "verification": "preflight-only; native exact-revision checks required"
+}
